@@ -116,8 +116,9 @@
 
         const urlParams = new URLSearchParams(window.location.search);
         const fileName = urlParams.get('fichier');
-        // Dossier d'origine : "danses" (par défaut) ou "louanges"
-        const dossier = urlParams.get('dossier') === 'louanges' ? 'louanges' : 'danses';
+        // Dossier d'origine : "danses" (par défaut), "louanges" ou "mondes"
+        const dossiersAutorises = ['danses', 'louanges', 'mondes'];
+        const dossier = dossiersAutorises.includes(urlParams.get('dossier')) ? urlParams.get('dossier') : 'danses';
 
         // Le lien de retour pointe vers le bon listing
         document.getElementById('lien-retour').href = dossier + '.html';
