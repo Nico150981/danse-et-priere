@@ -1,5 +1,6 @@
 ---
 title: Nigun Atik
+image: /danses/fichiers/Nigun atick.jpg
 titre_francais: La porteuse d'eau
 choregraphe: Sturman Rivka
 annee: 1955
