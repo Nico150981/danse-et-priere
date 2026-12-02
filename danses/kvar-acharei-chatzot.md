@@ -1,5 +1,6 @@
 ---
 title: Kvar Acharei Chatzot
+image: /danses/fichiers/kvar.jpg
 titre_francais: Il est déjà minuit passé
 choregraphe: ''
 annee: null
@@ -43,6 +44,9 @@ fiche_odt: ''
 videos:
   - titre: Kvar Acharei Chatzot
     lien: https://youtu.be/IrAhWhdjCMs?si=mMkkzTidfsIsdXec
+    image: ''
+  - titre: Kvar Acharei Chatzot
+    lien: https://www.youtube.com/watch?v=MpRveouMXAQ
     image: ''
 musiques:
   - titre: Kvar Acharei Chatzot
