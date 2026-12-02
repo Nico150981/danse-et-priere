@@ -82,8 +82,8 @@ background:url("fond_d%27%C3%A9cran_orange.jpg") center/cover no-repeat}
 .btn-multi{background:linear-gradient(135deg,#f28c28,#e0457b,#7b4fd0,#1d8fd0,#2fa66a);border-color:transparent;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .btn-multi:hover,.btn-multi:focus{background:linear-gradient(135deg,#c25e00,#b02a5b,#5a35a8,#14306b,#1f7a4f);border-color:transparent}
 /* Bouton jaune (musiques d'échauffement) */
-.btn-jaune{background:#f7c600;border-color:#f7c600;color:#2d2a26}
-.btn-jaune:hover,.btn-jaune:focus{background:#e0ae00;border-color:#e0ae00;color:#2d2a26}
+.btn-jaune{background:#fff0a6;border-color:#f1dc83;color:#5c4600;box-shadow:0 0 18px rgba(255,240,166,.55)}
+.btn-jaune:hover,.btn-jaune:focus{background:#ffe680;border-color:#f1dc83;color:#5c4600}
 /* Lien discret */
 .lien-discret{margin-top:1.5rem;font-size:.9rem}
 .lien-discret a{color:var(--doux)}
@@ -152,6 +152,38 @@ footer p{margin:.4rem 0}
  .dates-bloc li strong{flex-basis:auto}
  .carte-contact img{width:240px;height:240px}
 }
+/* Événements : pellicule défilante (droite → gauche) */
+#evenements{background:#2d2a26;color:#f8eee5;padding-left:0;padding-right:0}
+#evenements h2{color:#fff;text-align:center;padding:0 1.2rem}
+#evenements .intro-evt{text-align:center;color:#d9c9b8;margin:-.8rem auto 2rem;padding:0 1.2rem}
+.pellicule{overflow:hidden;position:relative;padding:34px 0}
+.piste{display:flex;width:max-content;position:relative;animation:defile var(--duree,40s) linear infinite}
+.pellicule:hover .piste,.pellicule.pause .piste{animation-play-state:paused}
+.piste::before,.piste::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#fffaf4 0 14px,transparent 14px 28px)}
+.piste::before{top:-24px}
+.piste::after{bottom:-24px}
+@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.evt{flex:0 0 264px;margin-right:16px;background:#fff;color:var(--texte);border-radius:10px;overflow:hidden;border:0;padding:0;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s}
+.evt:hover,.evt:focus-visible{transform:translateY(-4px)}
+.evt-img{width:100%;height:170px;object-fit:cover;background:#eee;display:block}
+.evt-img.vide{display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:var(--orange);background:var(--clair)}
+.evt-info{padding:.8rem .9rem 1rem}
+.evt-date{font-size:.8rem;font-weight:700;color:var(--accent);margin:0 0 .2rem;text-transform:uppercase;letter-spacing:.03em}
+.evt h3{font-size:1.05rem;margin:0 0 .3rem}
+.evt p.evt-desc{font-size:.88rem;color:var(--doux);margin:0;line-height:1.4}
+.evt-type{display:inline-block;margin-top:.5rem;font-size:.78rem;color:var(--accent);font-weight:700}
+.evt-vide{text-align:center;color:#d9c9b8;padding:2rem 1.2rem}
+/* Fenêtre d'agrandissement */
+#fenetre{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.85);align-items:center;justify-content:center;padding:15px}
+#fenetre.ouvert{display:flex}
+.fenetre-boite{position:relative;width:100%;max-width:900px;background:#fff;color:var(--texte);border-radius:12px;padding:20px;max-height:95vh;overflow:auto}
+.fenetre-boite h2{margin:0 40px 12px 0;font-size:1.2rem;color:var(--fonce)}
+.fenetre-fermer{position:absolute;top:10px;right:10px;border:0;background:#eee;width:34px;height:34px;border-radius:50%;font-size:1.1rem;cursor:pointer}
+.fenetre-video{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:8px;overflow:hidden}
+.fenetre-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#fenetre-image{max-width:100%;max-height:75vh;margin:0 auto;border-radius:8px}
+#fenetre-lien{display:inline-block;margin-top:10px;font-size:.9rem}
+@media(prefers-reduced-motion:reduce){.piste{animation:none}.pellicule{overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -163,6 +195,7 @@ footer p{margin:.4rem 0}
     <a href="#groupe">Le groupe</a>
     <a href="#lieu">Le lieu</a>
     <a href="#halte">La Halte Vaise</a>
+    <a href="#evenements">Événements</a>
     <a href="#paroisse">La paroisse</a>
     <a href="#contact">Contact</a>
     <a href="#liens-utiles">Liens</a>
@@ -282,6 +315,28 @@ footer p{margin:.4rem 0}
   </div>
 </section>
 
+<!-- ÉVÉNEMENTS (alimenté par Sveltia : dossier "evenements") -->
+<section id="evenements">
+  <div class="c">
+    <h2>Événements</h2>
+    <p class="intro-evt">Les rendez-vous à venir : survolez la pellicule pour l’arrêter, cliquez pour en savoir plus.</p>
+  </div>
+  <div class="pellicule" id="pellicule" aria-live="polite">
+    <div class="piste" id="piste"></div>
+  </div>
+</section>
+
+<!-- Fenêtre d'agrandissement (image ou vidéo) -->
+<div id="fenetre" onclick="if(event.target===this)fermerFenetre()">
+  <div class="fenetre-boite">
+    <button class="fenetre-fermer" onclick="fermerFenetre()" aria-label="Fermer">✕</button>
+    <h2 id="fenetre-titre"></h2>
+    <img id="fenetre-image" src="" alt="" style="display:none">
+    <div class="fenetre-video" id="fenetre-video" style="display:none"><iframe id="fenetre-frame" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+    <a id="fenetre-lien" href="#" target="_blank" rel="noopener noreferrer" style="display:none">Ouvrir dans un nouvel onglet</a>
+  </div>
+</div>
+
 <!-- LA PAROISSE -->
 <section id="paroisse" class="alt">
   <div class="c">
@@ -340,6 +395,117 @@ footer p{margin:.4rem 0}
     <a href="https://www.facebook.com/profile.php?id=100064422923143" target="_blank" rel="noopener noreferrer">Facebook</a>
   </p>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/Nico150981/danse-et-priere/contents/evenements';
+  var RAW = 'https://raw.githubusercontent.com/Nico150981/danse-et-priere/main/evenements/';
+  var JOURS_APRES = 30; // l'événement disparaît 30 jours après sa date (ou sa date de fin)
+
+  function echapper(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML; }
+  function urlImage(c) { if (!c) return null; if (/^https?:\/\//.test(c)) return c; return c.replace(/^\//, ''); }
+  function lireEntete(t) { try { return jsyaml.load(t.split('---')[1]) || {}; } catch (e) { return {}; } }
+  // Date (texte AAAA-MM-JJ ou objet Date) -> date locale à minuit
+  function versDate(v) {
+    if (!v) return null;
+    if (v instanceof Date) return new Date(v.getUTCFullYear(), v.getUTCMonth(), v.getUTCDate());
+    var m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function formater(d) { return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function infoVideo(url) {
+    if (!url) return null;
+    var m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (m) return { embed: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0', miniature: 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' };
+    m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+    if (m) return { embed: 'https://drive.google.com/file/d/' + m[1] + '/preview', miniature: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w640' };
+    return null;
+  }
+  function http(u) { return /^https?:\/\//.test(u || ''); }
+
+  // Fenêtre d'agrandissement
+  window.fermerFenetre = function () {
+    document.getElementById('fenetre').classList.remove('ouvert');
+    document.getElementById('fenetre-frame').src = '';
+    document.getElementById('fenetre-image').src = '';
+  };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') window.fermerFenetre(); });
+  function ouvrir(evt) {
+    if (evt.type === 'lien') { if (http(evt.lien)) window.open(evt.lien, '_blank', 'noopener'); return; }
+    document.getElementById('fenetre-titre').textContent = evt.titre;
+    var img = document.getElementById('fenetre-image'), vid = document.getElementById('fenetre-video'), lien = document.getElementById('fenetre-lien');
+    img.style.display = 'none'; vid.style.display = 'none'; lien.style.display = 'none';
+    if (evt.type === 'video') {
+      var info = infoVideo(evt.video);
+      if (!info) { if (http(evt.video)) window.open(evt.video, '_blank', 'noopener'); return; }
+      document.getElementById('fenetre-frame').src = info.embed;
+      vid.style.display = 'block';
+      lien.href = evt.video; lien.style.display = 'inline';
+    } else {
+      var src = urlImage(evt.image); if (!src) return;
+      img.src = src; img.alt = evt.titre; img.style.display = 'block';
+    }
+    document.getElementById('fenetre').classList.add('ouvert');
+  }
+
+  function creerCarte(evt, cache) {
+    var b = document.createElement('button');
+    b.className = 'evt'; b.type = 'button';
+    if (cache) { b.setAttribute('aria-hidden', 'true'); b.tabIndex = -1; }
+    var info = evt.type === 'video' ? infoVideo(evt.video) : null;
+    var src = urlImage(evt.image) || (info ? info.miniature : null);
+    var visuel;
+    function pastille() { var d = document.createElement('div'); d.className = 'evt-img vide'; d.textContent = evt.type === 'video' ? '▶' : (evt.type === 'lien' ? '🔗' : '📅'); return d; }
+    if (src) { visuel = document.createElement('img'); visuel.className = 'evt-img'; visuel.src = src; visuel.alt = ''; visuel.loading = 'lazy'; visuel.onerror = function () { visuel.replaceWith(pastille()); }; }
+    else { visuel = pastille(); }
+    b.appendChild(visuel);
+    var quand = formater(evt.debut) + (evt.fin && evt.fin.getTime() !== evt.debut.getTime() ? ' → ' + formater(evt.fin) : '');
+    var libelle = evt.type === 'video' ? '▶ Voir la vidéo' : (evt.type === 'lien' ? '↗ Ouvrir le site' : '🔍 Agrandir');
+    var t = document.createElement('div'); t.className = 'evt-info';
+    t.innerHTML = '<p class="evt-date">' + echapper(quand) + '</p><h3>' + echapper(evt.titre) + '</h3>' +
+      (evt.description ? '<p class="evt-desc">' + echapper(evt.description) + '</p>' : '') + '<span class="evt-type">' + libelle + '</span>';
+    b.appendChild(t);
+    b.onclick = function () { ouvrir(evt); };
+    return b;
+  }
+
+  function afficher(liste) {
+    var piste = document.getElementById('piste'), pell = document.getElementById('pellicule');
+    if (!liste.length) { pell.innerHTML = '<p class="evt-vide">Aucun événement à venir pour le moment.</p>'; return; }
+    // On répète la liste pour remplir la pellicule, puis on double pour une boucle sans coupure
+    var rep = Math.max(1, Math.ceil(8 / liste.length)), moitie = [];
+    for (var i = 0; i < rep; i++) moitie = moitie.concat(liste);
+    moitie.forEach(function (e) { piste.appendChild(creerCarte(e, false)); });
+    moitie.forEach(function (e) { piste.appendChild(creerCarte(e, true)); });
+    piste.style.setProperty('--duree', Math.max(20, moitie.length * 280 / 40) + 's'); // environ 40 px par seconde
+    // Sur téléphone : un contact arrête la pellicule, elle repart peu après
+    var minuterie;
+    pell.addEventListener('touchstart', function () { clearTimeout(minuterie); pell.classList.add('pause'); }, { passive: true });
+    pell.addEventListener('touchend', function () { minuterie = setTimeout(function () { pell.classList.remove('pause'); }, 4000); }, { passive: true });
+  }
+
+  var auj = new Date(); auj = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate());
+  fetch(API).then(function (r) { return r.json(); }).then(function (files) {
+    var md = Array.isArray(files) ? files.filter(function (f) { return f.name.endsWith('.md'); }) : [];
+    return Promise.all(md.map(function (f) {
+      return fetch(RAW + f.name + '?t=' + Date.now()).then(function (r) { return r.ok ? r.text() : ''; }).catch(function () { return ''; })
+        .then(function (t) {
+          var d = lireEntete(t);
+          var debut = versDate(d.date); if (!debut) return null;
+          var fin = versDate(d.date_fin) || debut;
+          var limite = new Date(fin.getFullYear(), fin.getMonth(), fin.getDate() + JOURS_APRES);
+          if (limite < auj) return null; // trop ancien : masqué
+          return { titre: d.title || f.name.replace('.md', '').replace(/-/g, ' '), debut: debut, fin: fin, type: d.type || 'image', image: d.image, lien: d.lien, video: d.video, description: d.description, passe: fin < auj };
+        });
+    }));
+  }).then(function (evts) {
+    evts = (evts || []).filter(Boolean);
+    evts.sort(function (a, b) { return (a.passe - b.passe) || (a.debut - b.debut); }); // à venir d'abord, récents ensuite
+    afficher(evts);
+  }).catch(function (e) { console.error(e); document.getElementById('pellicule').innerHTML = '<p class="evt-vide">Les événements ne sont pas disponibles pour le moment.</p>'; });
+})();
+</script>
 
 </body>
 </html>
