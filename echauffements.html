@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musiques d'échauffement - Danse et prière</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+    <style>
+        :root { --couleur: #f7c600; --fonce: #8a6400; --texte: #2d2a26; --fond: #fffaf4; --doux: #5f574f; }
+        body { font-family: Arial, sans-serif; background-color: var(--fond); color: var(--texte); margin: 0; padding: 20px; }
+        h1 { text-align: center; color: var(--fonce); }
+        .back-btn { display: block; width: max-content; margin: 20px auto; padding: 10px 20px; background: #f7c600; color: #2d2a26; text-decoration: none; border-radius: 5px; font-weight: bold; }
+        .loader { text-align: center; font-size: 1.2rem; margin-top: 50px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .card { background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); color: inherit; display: flex; align-items: center; gap: 15px; border: 1px solid transparent; cursor: pointer; text-align: left; font: inherit; transition: transform 0.2s; width: 100%; }
+        .card:hover { transform: translateY(-5px); border: 1px solid var(--couleur); }
+        .card-img { flex: 0 0 110px; width: 110px; height: 110px; border-radius: 10px; object-fit: cover; background: #eee; }
+        .card-img.vide { display: flex; align-items: center; justify-content: center; font-size: 2.2rem; color: var(--fonce); background: #fff3c4; }
+        .card h3 { margin: 0 0 6px 0; color: var(--fonce); }
+        .card .invite { margin: 0; font-size: 0.9rem; color: var(--doux); }
+        @media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .card-img { flex-basis: 90px; width: 90px; height: 90px; } }
+        #lecteur { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.8); align-items: center; justify-content: center; padding: 15px; }
+        #lecteur.ouvert { display: flex; }
+        .lecteur-boite { position: relative; width: 100%; max-width: 900px; background: #fff; border-radius: 12px; padding: 20px; }
+        .lecteur-boite h2 { margin: 0 40px 12px 0; font-size: 1.2rem; color: var(--fonce); }
+        .lecteur-fermer { position: absolute; top: 10px; right: 10px; border: none; background: #eee; width: 34px; height: 34px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+        .lecteur-video { position: relative; width: 100%; padding-top: 56.25%; background: #000; border-radius: 8px; overflow: hidden; }
+        .lecteur-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+        #lecteur-lien { display: inline-block; margin-top: 10px; font-size: .9rem; color: var(--fonce); }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-btn">← Retour au site principal</a>
+    <h1>Musiques d'échauffement</h1>
+
+    <div id="loader" class="loader">Chargement en cours...</div>
+    <div id="contenu" class="grid"></div>
+
+    <!-- Fenêtre de lecture vidéo -->
+    <div id="lecteur" onclick="if(event.target===this)fermerVideo()">
+        <div class="lecteur-boite">
+            <button class="lecteur-fermer" onclick="fermerVideo()" aria-label="Fermer">✕</button>
+            <h2 id="lecteur-titre"></h2>
+            <div class="lecteur-video"><iframe id="lecteur-frame" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
+            <a id="lecteur-lien" href="#" target="_blank" rel="noopener noreferrer">Ouvrir dans un nouvel onglet</a>
+        </div>
+    </div>
+
+    <script>
+        function echapper(texte) {
+            const d = document.createElement('div');
+            d.textContent = texte == null ? '' : String(texte);
+            return d.innerHTML;
+        }
+        function urlImage(chemin) {
+            if (!chemin) return null;
+            if (/^https?:\/\//.test(chemin)) return chemin;
+            return chemin.replace(/^\//, '');
+        }
+        function lireEntete(texte) {
+            try { return jsyaml.load(texte.split('---')[1]) || {}; } catch (e) { return {}; }
+        }
+        // Reconnaît un lien YouTube ou Google Drive et prépare lecteur + miniature
+        function infoVideo(url) {
+            if (!url) return null;
+            let m = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+            if (m) return { embed: 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0', miniature: 'https://img.youtube.com/vi/' + m[1] + '/hqdefault.jpg' };
+            m = String(url).match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/);
+            if (m) return { embed: 'https://drive.google.com/file/d/' + m[1] + '/preview', miniature: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w640' };
+            return null;
+        }
+        // Fenêtre de lecture
+        function ouvrirVideo(url, titre) {
+            const info = infoVideo(url);
+            if (!info) { if (/^https?:\/\//.test(url)) window.open(url, '_blank', 'noopener'); return; }
+            document.getElementById('lecteur-titre').textContent = titre || '';
+            document.getElementById('lecteur-frame').src = info.embed;
+            const lien = document.getElementById('lecteur-lien');
+            if (/^https?:\/\//.test(url)) { lien.href = url; lien.style.display = 'inline'; } else { lien.style.display = 'none'; }
+            document.getElementById('lecteur').classList.add('ouvert');
+        }
+        function fermerVideo() {
+            document.getElementById('lecteur').classList.remove('ouvert');
+            document.getElementById('lecteur-frame').src = '';
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerVideo(); });
+        // Miniature : image fournie, sinon miniature automatique, sinon pastille
+        function creerImage(classe, data, titre) {
+            const info = infoVideo(data.lien);
+            const src = urlImage(data.image) || (info ? info.miniature : null);
+            const pastille = () => { const d = document.createElement('div'); d.className = classe + ' vide'; d.textContent = '▶'; return d; };
+            if (!src) return pastille();
+            const img = document.createElement('img');
+            img.className = classe; img.src = src; img.alt = titre; img.loading = 'lazy';
+            img.onerror = () => img.replaceWith(pastille());
+            return img;
+        }
+        function chargerDossier(dossier, afficher) {
+            const api = 'https://api.github.com/repos/Nico150981/danse-et-priere/contents/' + dossier;
+            const raw = 'https://raw.githubusercontent.com/Nico150981/danse-et-priere/main/' + dossier + '/';
+            fetch(api).then(r => r.json()).then(files => {
+                const md = Array.isArray(files) ? files.filter(f => f.name.endsWith('.md')) : [];
+                if (md.length === 0) { document.getElementById('loader').style.display = 'none'; document.getElementById('contenu').innerHTML = '<p style="text-align:center">Rien à afficher pour le moment.</p>'; return; }
+                return Promise.all(md.map(f => fetch(raw + f.name + '?t=' + Date.now()).then(r => r.ok ? r.text() : '').catch(() => '').then(t => { const d = lireEntete(t); d.titre = d.title || f.name.replace('.md', '').replace(/-/g, ' '); return d; })))
+                .then(items => {
+                    document.getElementById('loader').style.display = 'none';
+                    items.sort((a, b) => a.titre.localeCompare(b.titre, 'fr'));
+                    afficher(items, document.getElementById('contenu'));
+                });
+            }).catch(e => { document.getElementById('loader').innerText = 'Erreur lors du chargement.'; console.error(e); });
+        }
+
+        chargerDossier('echauffements', (items, conteneur) => {
+            items.forEach(d => {
+                const carte = document.createElement('button');
+                carte.className = 'card';
+                carte.appendChild(creerImage('card-img', d, d.titre));
+                const texte = document.createElement('div');
+                texte.innerHTML = '<h3>' + echapper(d.titre) + '</h3><p class="invite">▶ Cliquez pour écouter</p>';
+                carte.appendChild(texte);
+                carte.onclick = () => ouvrirVideo(d.lien, d.titre);
+                conteneur.appendChild(carte);
+            });
+        });
+    </script>
+</body>
+</html>
