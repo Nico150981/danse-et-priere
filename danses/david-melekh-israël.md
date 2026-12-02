@@ -1,5 +1,6 @@
 ---
 title: David Melekh Israël
+image: /danses/fichiers/brebis gardée.jpg
 titre_francais: ''
 choregraphe: Gov Ari Schmulik
 annee: 2007
