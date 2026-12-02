@@ -1,5 +1,6 @@
 ---
 title: Lo Yisa Goy
+image: /danses/fichiers/2 lo Yisa Goy.jpg
 titre_francais: On ne fera plus la guerre (Isaïe)
 choregraphe: ''
 annee: null
