@@ -1,5 +1,6 @@
 ---
 title: Tsadik Katamar
+image: /danses/fichiers/8 Tsadik Katamar.jpg
 titre_francais: Le juste comme un palmier (psaume 92:13)
 choregraphe: Gabay Yonatan
 annee: 1965
