@@ -157,12 +157,11 @@ footer p{margin:.4rem 0}
 #evenements h2{color:#fff;text-align:center;padding:0 1.2rem}
 #evenements .intro-evt{text-align:center;color:#d9c9b8;margin:-.8rem auto 2rem;padding:0 1.2rem}
 .pellicule{overflow:hidden;position:relative;padding:34px 0}
-.piste{display:flex;width:max-content;position:relative;animation:defile var(--duree,40s) linear infinite}
-.pellicule:hover .piste,.pellicule.pause .piste{animation-play-state:paused}
+.piste{display:flex;width:max-content;position:relative;will-change:transform}
+.piste.statique{width:100%;justify-content:center}
 .piste::before,.piste::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#fffaf4 0 14px,transparent 14px 28px)}
 .piste::before{top:-24px}
 .piste::after{bottom:-24px}
-@keyframes defile{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .evt{flex:0 0 264px;margin-right:16px;background:#fff;color:var(--texte);border-radius:10px;overflow:hidden;border:0;padding:0;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;transition:transform .2s}
 .evt:hover,.evt:focus-visible{transform:translateY(-4px)}
 .evt-img{width:100%;height:170px;object-fit:cover;background:#eee;display:block}
@@ -170,7 +169,6 @@ footer p{margin:.4rem 0}
 .evt-info{padding:.8rem .9rem 1rem}
 .evt-date{font-size:.8rem;font-weight:700;color:var(--accent);margin:0 0 .2rem;text-transform:uppercase;letter-spacing:.03em}
 .evt h3{font-size:1.05rem;margin:0 0 .3rem}
-.evt p.evt-desc{font-size:.88rem;color:var(--doux);margin:0;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .evt-type{display:inline-block;margin-top:.5rem;font-size:.78rem;color:var(--accent);font-weight:700}
 .evt-vide{text-align:center;color:#d9c9b8;padding:2rem 1.2rem}
 /* Fenêtre d'agrandissement */
@@ -184,9 +182,9 @@ footer p{margin:.4rem 0}
 #fenetre-image{max-width:100%;max-height:50vh;margin:0 auto 14px;border-radius:8px}
 #fenetre-desc{white-space:pre-line;margin:14px 0 0;color:var(--texte);font-size:.98rem;line-height:1.55}
 #fenetre-dates{margin:0 0 10px;font-weight:700;color:var(--accent);font-size:.9rem}
-#fenetre-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:16px}
+#fenetre-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin:0 0 16px}
 #fenetre-actions .btn,#fenetre-actions button.btn{font-size:.95rem;padding:.6rem 1.1rem;cursor:pointer;font-family:inherit}
-@media(prefers-reduced-motion:reduce){.piste{animation:none}.pellicule{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.pellicule{overflow-x:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -322,7 +320,7 @@ footer p{margin:.4rem 0}
 <section id="evenements">
   <div class="c">
     <h2>Événements</h2>
-    <p class="intro-evt">Les rendez-vous à venir : survolez la pellicule pour l’arrêter, cliquez pour en savoir plus.</p>
+    <p class="intro-evt">Les rendez-vous à venir : survolez la pellicule pour l’arrêter, cliquez sur un événement pour en savoir plus.</p>
   </div>
   <div class="pellicule" id="pellicule" aria-live="polite">
     <div class="piste" id="piste"></div>
@@ -334,11 +332,11 @@ footer p{margin:.4rem 0}
   <div class="fenetre-boite">
     <button class="fenetre-fermer" onclick="fermerFenetre()" aria-label="Fermer">✕</button>
     <h2 id="fenetre-titre"></h2>
+    <div id="fenetre-actions"></div>
     <img id="fenetre-image" src="" alt="" style="display:none">
     <div class="fenetre-video" id="fenetre-video" style="display:none"><iframe id="fenetre-frame" src="" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div>
     <p id="fenetre-dates" style="display:none"></p>
     <p id="fenetre-desc" style="display:none"></p>
-    <div id="fenetre-actions"></div>
   </div>
 </div>
 
@@ -484,28 +482,54 @@ footer p{margin:.4rem 0}
     if (src) { visuel = document.createElement('img'); visuel.className = 'evt-img'; visuel.src = src; visuel.alt = ''; visuel.loading = 'lazy'; visuel.onerror = function () { visuel.replaceWith(pastille()); }; }
     else { visuel = pastille(); }
     b.appendChild(visuel);
-    var libelle = evt.type === 'video' ? '▶ Voir la vidéo' : (evt.type === 'lien' ? '↗ Ouvrir le site' : '🔍 En savoir plus');
+    var pastilles = evt.type === 'lien' ? '↗ Site de l’événement' : ['🔍 Détails', evt.lien ? '🔗 Site' : '', evt.video ? '▶ Vidéo' : ''].filter(Boolean).join(' · ');
     var t = document.createElement('div'); t.className = 'evt-info';
-    t.innerHTML = '<p class="evt-date">' + echapper(quand(evt)) + '</p><h3>' + echapper(evt.titre) + '</h3>' +
-      (evt.description ? '<p class="evt-desc">' + echapper(String(evt.description).replace(/\s+/g, ' ').trim()) + '</p>' : '') + '<span class="evt-type">' + libelle + '</span>';
+    t.innerHTML = '<p class="evt-date">' + echapper(quand(evt)) + '</p><h3>' + echapper(evt.titre) + '</h3><span class="evt-type">' + pastilles + '</span>';
     b.appendChild(t);
     b.onclick = function () { ouvrir(evt); };
     return b;
   }
 
-  function afficher(liste) {
+  var VITESSE = 22;   // pixels par seconde (plus petit = plus lent)
+  var PAS = 280;      // largeur d'une carte + marge
+  var etat = { liste: [], pos: 0, demi: 0, anime: false, pause: false, dernier: 0 };
+
+  function construire() {
     var piste = document.getElementById('piste'), pell = document.getElementById('pellicule');
+    var reduit = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    piste.innerHTML = ''; piste.style.transform = ''; piste.classList.remove('statique');
+    var n = etat.liste.length;
+    etat.liste.forEach(function (e) { piste.appendChild(creerCarte(e, false)); });
+    if (reduit) { etat.anime = false; return; }
+    if (n * PAS <= pell.clientWidth) { piste.classList.add('statique'); etat.anime = false; return; } // tout tient : pas de défilement
+    // Trop d'événements pour l'écran : on double la liste pour une boucle sans coupure
+    etat.liste.forEach(function (e) { piste.appendChild(creerCarte(e, true)); });
+    etat.demi = n * PAS; etat.pos = etat.pos % etat.demi; etat.anime = true;
+  }
+  function boucle(t) {
+    var dt = Math.min((t - etat.dernier) / 1000, 0.1); etat.dernier = t;
+    if (etat.anime && !etat.pause) {
+      etat.pos -= VITESSE * dt;
+      if (etat.pos <= -etat.demi) etat.pos += etat.demi;
+      document.getElementById('piste').style.transform = 'translate3d(' + etat.pos + 'px,0,0)';
+    }
+    window.requestAnimationFrame(boucle);
+  }
+
+  function afficher(liste) {
+    var pell = document.getElementById('pellicule');
     if (!liste.length) { pell.innerHTML = '<p class="evt-vide">Aucun événement à venir pour le moment.</p>'; return; }
-    // On répète la liste pour remplir la pellicule, puis on double pour une boucle sans coupure
-    var rep = Math.max(1, Math.ceil(8 / liste.length)), moitie = [];
-    for (var i = 0; i < rep; i++) moitie = moitie.concat(liste);
-    moitie.forEach(function (e) { piste.appendChild(creerCarte(e, false)); });
-    moitie.forEach(function (e) { piste.appendChild(creerCarte(e, true)); });
-    piste.style.setProperty('--duree', Math.max(20, moitie.length * 280 / 40) + 's'); // environ 40 px par seconde
-    // Sur téléphone : un contact arrête la pellicule, elle repart peu après
+    etat.liste = liste; construire();
+    // Pause au survol de la souris ou au clavier ; sur téléphone, un contact arrête la pellicule puis elle repart
     var minuterie;
-    pell.addEventListener('touchstart', function () { clearTimeout(minuterie); pell.classList.add('pause'); }, { passive: true });
-    pell.addEventListener('touchend', function () { minuterie = setTimeout(function () { pell.classList.remove('pause'); }, 4000); }, { passive: true });
+    pell.addEventListener('mouseenter', function () { etat.pause = true; });
+    pell.addEventListener('mouseleave', function () { etat.pause = false; });
+    pell.addEventListener('focusin', function () { etat.pause = true; });
+    pell.addEventListener('focusout', function () { etat.pause = false; });
+    pell.addEventListener('touchstart', function () { clearTimeout(minuterie); etat.pause = true; }, { passive: true });
+    pell.addEventListener('touchend', function () { minuterie = setTimeout(function () { etat.pause = false; }, 4000); }, { passive: true });
+    var redim; window.addEventListener('resize', function () { clearTimeout(redim); redim = setTimeout(construire, 250); });
+    window.requestAnimationFrame(boucle);
   }
 
   var auj = new Date(); auj = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate());
