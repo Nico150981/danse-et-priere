@@ -85,3 +85,73 @@ collections:
           - { label: "Titre de la musique", name: "titre", widget: "string" }
           - { label: "Lien d'écoute (Spotify, Deezer, YouTube...)", name: "lien", widget: "string" }
           - { label: "Miniature (Image)", name: "image", widget: "image", required: false }
+
+  - name: "mondes"
+    label: "Danses du monde"
+    folder: "mondes"
+    media_folder: "/mondes/fichiers"
+    public_folder: "/mondes/fichiers"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Image (affichée à côté du titre)", name: "image", widget: "image", required: false, hint: "Image carrée ou paysage, légère (moins de 500 Ko si possible)" }
+      - { label: "Titre en français", name: "titre_francais", widget: "string", required: false }
+      - { label: "Chorégraphe", name: "choregraphe", widget: "string", required: false }
+      - { label: "Année", name: "annee", widget: "number", required: false, value_type: "int" }
+      - { label: "Musique (compositeur)", name: "musique", widget: "string", required: false }
+      - { label: "Pas et mouvements (Chorégraphie détaillée)", name: "pas_choregraphie", widget: "text", required: false }
+      - { label: "Sens de la chorégraphie", name: "sens_choregraphie", widget: "text", required: false }
+      - { label: "Paroles (Hébreu)", name: "paroles_hebreu", widget: "text", required: false }
+      - { label: "Paroles (Translittération)", name: "paroles_translitteration", widget: "text", required: false }
+      - { label: "Paroles (Français)", name: "paroles_francais", widget: "text", required: false }
+      - { label: "Fiche ODT", name: "fiche_odt", widget: "file", required: false, hint: "Téléversez le document ODT ici" }
+      - label: "Vidéos"
+        name: "videos"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Titre de la vidéo", name: "titre", widget: "string" }
+          - { label: "Lien de la vidéo (YouTube, etc.)", name: "lien", widget: "string" }
+          - { label: "Miniature (Image)", name: "image", widget: "image", required: false, hint: "Si vous laissez vide et que c'est YouTube, l'image sera automatique." }
+      - label: "Musiques (Liens d'écoute)"
+        name: "musiques"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Titre de la musique", name: "titre", widget: "string" }
+          - { label: "Lien d'écoute (Spotify, Deezer, YouTube...)", name: "lien", widget: "string" }
+          - { label: "Miniature (Image)", name: "image", widget: "image", required: false }
+
+  - name: "videos"
+    label: "Nos vidéos"
+    folder: "videos"
+    media_folder: "/videos/fichiers"
+    public_folder: "/videos/fichiers"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Lien de la vidéo (Google Drive ou YouTube)", name: "lien", widget: "string", hint: "Drive : clic droit sur la vidéo > Partager > Accès : toute personne disposant du lien > Copier le lien. Collez-le ici." }
+      - { label: "Description", name: "description", widget: "text", required: false }
+      - { label: "Miniature (Image)", name: "image", widget: "image", required: false, hint: "Facultatif. Si vide et que c'est YouTube, l'image sera automatique." }
+
+  - name: "evenements"
+    label: "Événements"
+    folder: "evenements"
+    media_folder: "/evenements/fichiers"
+    public_folder: "/evenements/fichiers"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", hint: "L'événement disparaît du site un mois après cette date (ou après la date de fin si elle est remplie)." }
+      - { label: "Date de fin", name: "date_fin", widget: "datetime", date_format: "DD/MM/YYYY", time_format: false, format: "YYYY-MM-DD", required: false }
+      - { label: "Type", name: "type", widget: "select", options: ["image", "lien", "video"], default: "image", hint: "image = s'agrandit au clic ; lien = ouvre un site ; video = se lit dans une fenêtre" }
+      - { label: "Image", name: "image", widget: "image", required: false, hint: "Affiche dans la pellicule (pour les trois types)" }
+      - { label: "Lien du site", name: "lien", widget: "string", required: false, hint: "Pour le type « lien »" }
+      - { label: "Lien de la vidéo (Google Drive ou YouTube)", name: "video", widget: "string", required: false, hint: "Pour le type « video »" }
+      - { label: "Description courte", name: "description", widget: "text", required: false }
