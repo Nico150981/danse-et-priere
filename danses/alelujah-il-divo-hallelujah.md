@@ -1,5 +1,6 @@
 ---
 title: Alelujah IL DIVO - Hallelujah
+image: /danses/fichiers/Aleluia.jpg
 titre_francais: ''
 choregraphe: Jenny Barrett
 annee: null
