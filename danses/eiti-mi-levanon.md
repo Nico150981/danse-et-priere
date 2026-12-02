@@ -1,5 +1,6 @@
 ---
 title: Eiti Mi'Levanon
+image: /danses/fichiers/4.1 Iti mi levanon.png
 titre_francais: Viens avec moi du Liban
 choregraphe: Sturman Rivka
 annee: 1949
