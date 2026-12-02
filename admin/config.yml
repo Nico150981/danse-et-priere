@@ -155,3 +155,16 @@ collections:
       - { label: "Lien du site", name: "lien", widget: "string", required: false, hint: "Pour le type « lien »" }
       - { label: "Lien de la vidéo (Google Drive ou YouTube)", name: "video", widget: "string", required: false, hint: "Pour le type « video »" }
       - { label: "Description courte", name: "description", widget: "text", required: false }
+
+  - name: "echauffements"
+    label: "Musiques d'échauffement"
+    folder: "echauffements"
+    media_folder: "/echauffements/fichiers"
+    public_folder: "/echauffements/fichiers"
+    create: true
+    slug: "{{slug}}"
+    format: "frontmatter"
+    fields:
+      - { label: "Titre", name: "title", widget: "string" }
+      - { label: "Lien YouTube", name: "lien", widget: "string" }
+      - { label: "Image", name: "image", widget: "image", required: false, hint: "Facultatif. Si vide, la miniature YouTube est utilisée automatiquement." }
