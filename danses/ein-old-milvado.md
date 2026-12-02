@@ -1,5 +1,6 @@
 ---
 title: Ein Old Milvado
+image: /danses/fichiers/ein od milvado.jpg
 titre_francais: ''
 choregraphe: ''
 annee: null
