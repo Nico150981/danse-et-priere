@@ -1,5 +1,6 @@
 ---
 title: HaGan HaBil'adi (Cercle)
+image: /danses/fichiers/hagan.jpg
 titre_francais: Le jardin particulier
 choregraphe: Weisburd Ira
 annee: 2014
