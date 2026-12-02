@@ -1,5 +1,6 @@
 ---
 title: Hine Matov rapide
+image: /danses/fichiers/hine matov rapid.jpg
 titre_francais: Voici qu'il est bon (Psaume 131)
 choregraphe: ''
 annee: null
