@@ -1,5 +1,6 @@
 ---
 title: Od lo ahavti dai
+image: /danses/fichiers/3 Od lo ahavti dai.jpg
 titre_francais: oh, je n'ai pas assez aimé"
 choregraphe: Naomi Shemer
 annee: 1977
