@@ -1,5 +1,6 @@
 ---
 title: Hine MaTov
+image: /danses/fichiers/hin matov.jpg
 titre_francais: Voici qu'il est bon (Psaume 131)
 choregraphe: Sturman Rivka
 annee: 1950
