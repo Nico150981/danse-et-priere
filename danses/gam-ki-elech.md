@@ -1,5 +1,6 @@
 ---
 title: Gam Ki Elech
+image: /danses/fichiers/berger veille.jpg
 titre_francais: Le Seigneur est mon berger
 choregraphe: Circles Nurit Melamed - View All Dances - View Choreographer Page
 annee: 2015
