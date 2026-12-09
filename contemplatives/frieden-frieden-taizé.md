@@ -21,7 +21,7 @@ sens_choregraphie: |-
 paroles_hebreu: ''
 paroles_translitteration: ''
 paroles_francais: ''
-fiche_odt: ''
+fiche_odt: /contemplatives/fichiers/8 Taizé - Frieden, Frieden
 videos:
   - titre: Musique Friden Friden
     lien: https://www.youtube.com/watch?v=SzV20gw_4gI
