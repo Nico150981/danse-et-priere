@@ -4,12 +4,12 @@ image: /contemplatives/fichiers/8 friden.jpg
 titre_francais: Paix, Paix
 choregraphe: Pèlerin Danseur
 annee: 2006
-musique: l'album vocal Christe Lux Mundi (sorti en 2006) ainsi qu'en version instrumentale sur l'album Taizé - Instrumental 3 (sorti en 2010)
+musique: L'album vocal Christe Lux Mundi (sorti en 2006) version instrumentale 3  (sorti en 2010)
 pas_choregraphie: |-
   Mais sur le cœur, ouvre les mains  pomme vers le ciel devant soi.   Frieden, frieden
   Ensemble vers le centre, pomme vers le ciel                                     Hinterlasse ich euch 
   Retour ensemble paume à paume, construire la paix, nous sommes un temple vivant.  Maynen frieden gebe ich euch
-  Pour le monde sème a droite et à gauche                                          Euer Herz verzage nicht
+  Pour le monde sème à droite et à gauche                                          Euer Herz verzage nicht
 sens_choregraphie: |-
   Parole Biblique : 
   Je vous laisse la paix, je vous donne ma paix ; ce n’est pas à la manière du monde que je vous la donne. Que votre cœur ne soit pas bouleversé ni effrayé. Jean 14, 27
