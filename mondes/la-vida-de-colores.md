@@ -84,7 +84,10 @@ paroles_francais: |-
 fiche_odt: /mondes/fichiers/La vida de colores.odt
 videos:
   - titre: LA VIDA DE COLORES
-    lien: www.youtube.com/watch?v=UYjbZqGyeF4
+    lien: https://www.youtube.com/watch?v=UYjbZqGyeF4
     image: ''
-musiques: []
+musiques:
+  - titre: VIDA DE COLORES-COREOGRAFIA PROFE ALE Y JIME
+    lien: https://www.youtube.com/watch?v=IqTDcyrdkDQ
+    image: ''
 ---
