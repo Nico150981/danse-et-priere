@@ -72,5 +72,8 @@ videos:
   - titre: 雅歌 Shir Hashirim ~ 以色列_Israeli
     lien: https://youtu.be/hX3dwypdL-k
     image: ''
-musiques: []
+musiques:
+  - titre: ofra haza-Shir Hashirim Besha'Ashuim
+    lien: https://youtu.be/mFa1yGPTC5w
+    image: ''
 ---
