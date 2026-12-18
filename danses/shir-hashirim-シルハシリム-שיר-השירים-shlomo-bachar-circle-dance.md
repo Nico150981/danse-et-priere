@@ -5,7 +5,32 @@ titre_francais: Cantique des cantiques
 choregraphe: Bachar Shlomo
 annee: 1983
 musique: Binyamin Etzioni Paroles     Betzalel Aloni
-pas_choregraphie: ''
+pas_choregraphie: |-
+  Partie 1(X 2)
+
+  - 2 Mayim avant G
+
+  - 1 pas vers le centre en commençant par le pied D
+
+  - 1 pas vers le centre avec le pied G en faisant un demi tour épaule D
+
+  - yéménite à D, yéménite à G
+
+  - 2 pas vers l'extérieur en commençant par le pied D
+
+  - yéménite à D en faisant un demi tour épaule D, yéménite à G
+
+  Partie 2 (X2)
+
+  - ouvre à D, croise devant avec le pied G, yéménite à D
+
+  - ouvre à G, croise devant avec le pied G, yéménite à G
+
+  - Snape à D vers l'intérieur du cercle
+
+  - Snape à G vers l'extérieur du cercle (en faisant un pivot)
+
+  - yéménite à D, yéménite à G
 sens_choregraphie: |-
   Le Shir HaShirim (שִׁיר הַשִּׁירִים), connu en français sous le nom de Cantique des cantiques, est un texte poétique de la Bible hébraïque. Attribué au roi Salomon dans son premier verset, il rassemble huit chapitres de dialogues amoureux et d'images sensuelles.
 
