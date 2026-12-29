@@ -39,8 +39,5 @@ videos:
   - titre: Que mujer eres tu, Danza Circular
     lien: https://www.youtube.com/watch?v=Ou5tuPq4Ris
     image: ''
-  - titre: Que mujer eres tu, Danza Circular
-    lien: Que mujer eres tu, Danza Circular
-    image: ''
 musiques: []
 ---
