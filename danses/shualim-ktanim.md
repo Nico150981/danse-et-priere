@@ -15,8 +15,14 @@ videos:
   - titre: Shualim Ktanim  (Des petits renards )
     lien: https://www.youtube.com/watch?time_continue=83&v=f8t-mbmYPS0
     image: ''
+  - titre: Shualim K'tanim de la companyia Bufanúvols
+    lien: https://www.youtube.com/watch?v=irQDQkn-BLw
+    image: ''
 musiques:
   - titre: Site danse d'israel
     lien: https://dansesdisrael.fr/danses/s/shualim-ktanim-des-petits-renards/
+    image: ''
+  - titre: שועלים קטנים Shualim ktanim
+    lien: https://youtu.be/_jW19N5vvP8
     image: ''
 ---
