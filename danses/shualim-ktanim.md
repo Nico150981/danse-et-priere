@@ -1,5 +1,5 @@
 ---
-title: Shualim Ktanim
+title: Shualim Ktanim (Des petits renards)
 image: /danses/fichiers/1 Shualim Ktanim (Des petits renards ).jpg
 titre_francais: Des petits renards
 choregraphe: Sara Levi-Tanai
