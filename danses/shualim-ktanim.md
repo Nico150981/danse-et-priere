@@ -26,7 +26,7 @@ paroles_translitteration: ''
 paroles_francais: |-
   Cc 2,15 Des petits renards ravagent nos vignes et nos vignes sont en bourgeons (fleur)
   Cc 1,6. On m’a fait gardienne des vignes.
-fiche_odt: ''
+fiche_odt: /danses/fichiers/1 Shualim Ktanim (Des petits renards ).odt
 videos:
   - titre: Shualim K'tanim de la companyia Bufanúvols
     lien: https://www.youtube.com/watch?v=irQDQkn-BLw
