@@ -7,7 +7,7 @@ annee: null
 musique: Il Divo
 pas_choregraphie: |-
   1ère partie x4
-  - sur le cercle: 2 pas vers la droite (pied droit, puis gauche
+  - sur le cercle: 2 pas vers la droite (pied droit, puis gauche)
   - face au centre: balance à D, puis balance à G, puis balance pied D devant, puis balance pied D derrière
   2ème partie X2 
   - 3 pas vers le centre en commençant par pied D, pointe pied G sur le côté
