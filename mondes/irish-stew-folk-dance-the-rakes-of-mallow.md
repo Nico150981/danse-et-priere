@@ -8,8 +8,8 @@ musique: Inconnu 1730–1740 à Londres
 pas_choregraphie: |-
   Déroulé des pas (Structure AABB)
   Les danseurs forment un seul grand cercle, se tiennent par la main et suivent la structure musicale A1A2B du morceau :
-      • Partie A1 (16 temps). marchent vers la droite 16 pas SIAM sur le cercle
-      • Partie A2 (16 temps). Changent de direction  marchent vers la gauche 16 pas SAM sur le cercle.
+      • Partie A1 (16 temps). marchent vers la droite 16 pas (SIAM sur le cercle)
+      • Partie A2 (16 temps). Changent de direction  marchent vers la gauche 16 pas (SAM sur le cercle).
       • Partie B1  Face au centre du cercle, (on lâche les mains) 
            - sauter 2 fois sur place, puis frapper 2 fois dans ses mains (répéter cette séquence 3 fois). 
            - On se redonne les mains, 4 pas vers le centre les bras se levé) Retour  4 pas 2 fois
