@@ -7,7 +7,7 @@ annee: null
 musique: "Les paroles et la musique ont été composées par le groupe d'ethnomusicologues mexicains Tribu pour leur album Huitzilopochtli : El Sol Naciente."
 pas_choregraphie: |-
   SIAM face au centre donne les mains
-  1 Maiym à droite ( ouvre croise devant, ouvre croise derrière) balance à droite et à gauche
+  1 Mayim à droite ( ouvre croise devant, ouvre croise derrière) 2 balance à droite et à gauche (lérger sur place)
 sens_choregraphie: |-
   « ¿Qué mujer eres tú ? » (Quelle femme es-tu ?, originellement intitulée « Fecundación Sagrada ») est un chant traditionnel mexicain du groupe Tribu, largement adopté dans les cercles de femmes et les danses circulaires sacrées.
   Cette œuvre célèbre l'énergie féminine, la maternité et le lien spirituel avec la nature ainsi qu'avec les animaux totems de la cosmovision mésoaméricaine.
